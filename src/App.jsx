@@ -22,7 +22,7 @@ export default function App() {
         <Programs selectedCourse={selectedCourse} onSelectCourse={setSelectedCourse} />
         <GeometricDivider />
         <LearningExperience />
-        <MentorSection />
+        {/* <MentorSection /> */}
         <StrategyTabs />
         <DailyVocabSpotlight />
         <DemoBooking selectedCourse={selectedCourse} onCourseChange={setSelectedCourse} />

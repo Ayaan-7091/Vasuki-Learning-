@@ -5,7 +5,7 @@ import { VasukiLogo } from './BrandElements'
 const NAV_LINKS = [
   { label: 'Programs', href: '#programs' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Mentor', href: '#mentor' },
+  // { label: 'Mentor', href: '#mentor' },
   { label: 'Daily Vocab', href: '#daily-vocab' },
   { label: 'Book Free Demo', href: '#book-demo' },
 ]

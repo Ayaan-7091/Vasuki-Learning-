@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Calculator } from 'lucide-react'
 import { VasukiLogo } from './BrandElements'
 
 const NAV_LINKS = [
   { label: 'Programs', href: '#programs' },
   { label: 'How It Works', href: '#how-it-works' },
-  // { label: 'Mentor', href: '#mentor' },
+  { label: 'Mentor', href: '#mentor' },
   { label: 'Daily Vocab', href: '#daily-vocab' },
-  { label: 'Book Free Demo', href: '#book-demo' },
 ]
 
 export function Navbar() {
@@ -15,11 +14,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#2B2B45]/10 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <VasukiLogo />
 
         {/* Desktop navigation */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -31,10 +30,18 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        {/* Desktop Dual CTAs */}
+        <div className="hidden items-center gap-2.5 md:flex">
+          <a
+            href="#band-calculator"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#2B2B45]/15 bg-[#F6EBF0]/70 px-4 py-2 text-sm font-semibold text-[#2B2B45] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A23B68]/40 hover:bg-[#E3C5D2]/60 hover:text-[#A23B68]"
+          >
+            <Calculator className="h-4 w-4 text-[#A23B68]" />
+            Band Score Calculator
+          </a>
           <a
             href="#book-demo"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#A23B68] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#8c3158] hover:shadow-md"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#A23B68] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#8c3158] hover:shadow-md"
           >
             Free Demo Class
             <ArrowUpRight className="h-4 w-4" />
@@ -67,6 +74,14 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="#band-calculator"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#2B2B45]/15 bg-[#F6EBF0]/70 px-5 py-2.5 text-sm font-semibold text-[#2B2B45]"
+            >
+              <Calculator className="h-4 w-4 text-[#A23B68]" />
+              Band Calculator
+            </a>
             <a
               href="#book-demo"
               onClick={() => setMobileOpen(false)}

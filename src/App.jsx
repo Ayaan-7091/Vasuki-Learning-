@@ -27,7 +27,7 @@ export default function App() {
         <StrategyTabs />
         <DailyVocabSpotlight />
         <DemoBooking selectedCourse={selectedCourse} onCourseChange={setSelectedCourse} />
-        {/* <BandCalculator onSelectCourse={setSelectedCourse} /> */}
+        <BandCalculator onSelectCourse={setSelectedCourse} />
       </main>
       <Footer />
     </div>

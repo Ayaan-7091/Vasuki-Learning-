@@ -234,12 +234,12 @@ export function BandCalculator({ onSelectCourse }) {
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E3C5D2]/60 px-4 py-1 text-xs font-bold tracking-wider text-[#A23B68] uppercase">
               <Calculator className="h-3.5 w-3.5" />
-              IELTS Band Score Calculator
+              Free IELTS Tool
             </span>
-            <h2 className="font-poster mt-4 text-2xl font-bold tracking-tight text-[#2B2B45] sm:text-3xl">
-              Check Your Overall IELTS Band Score
+            <h2 className="font-poster mt-4 text-3xl font-bold tracking-tight text-[#2B2B45] sm:text-4xl lg:text-5xl">
+              IELTS Band Score <span className="text-[#A23B68]">Calculator</span>
             </h2>
-            <p className="mt-3 text-sm text-[#2B2B45]/75 sm:text-base">
+            <p className="mt-4 text-sm text-[#2B2B45]/75 sm:text-base">
               Enter your Listening and Reading scores out of 40 (or by band), set Writing and
               Speaking, and get your official rounded IELTS band.
             </p>
@@ -483,7 +483,7 @@ export function BandCalculator({ onSelectCourse }) {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3">
-                  <button
+                  {/* <button
                     type="button"
                     onClick={handleDownloadPdf}
                     disabled={downloading}
@@ -491,20 +491,26 @@ export function BandCalculator({ onSelectCourse }) {
                   >
                     <Download className="h-4 w-4 text-[#E3C5D2]" />
                     {downloading ? 'Generating PDF...' : 'Download Score Report (PDF)'}
-                  </button>
+                  </button> */}
 
                   <a
                     href="#book-demo"
                     onClick={() =>
                       onSelectCourse?.(
-                        examType === 'academic'
-                          ? 'IELTS Preparation (Academic)'
-                          : 'IELTS Preparation (General)'
+                        overallBand >= 9.0
+                          ? 'SOP Writing'
+                          : examType === 'academic'
+                            ? 'IELTS Preparation (Academic)'
+                            : 'IELTS Preparation (General)'
                       )
                     }
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#A23B68] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#8c3158] hover:shadow-md"
                   >
-                    Push This +1.0 Band Higher
+                    {overallBand >= 9.0
+                      ? 'Already at 9.0! Prep SOP & Interviews'
+                      : overallBand >= 8.5
+                        ? 'Aim for Band 9.0 Mastery'
+                        : 'Push This +1.0 Band Higher'}
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>

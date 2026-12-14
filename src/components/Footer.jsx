@@ -5,7 +5,24 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-white/10 bg-[#2B2B45] text-white">
+    <>
+      {/* Signature Poster Stacked Schedule Bars */}
+      <div className="w-full">
+        <div className="bg-[#A23B68] text-white">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 text-sm font-bold sm:px-6 lg:px-8">
+            <span>Daily Classes</span>
+            <span>Monday – Friday</span>
+          </div>
+        </div>
+        <div className="bg-[#363656] text-white">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 text-sm font-bold sm:px-6 lg:px-8">
+            <span>Weekend Classes For Working Professionals</span>
+            <span>Saturday – Sunday</span>
+          </div>
+        </div>
+      </div>
+
+      <footer className="border-t border-white/10 bg-[#2B2B45] text-white">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <VasukiLogo dark />
@@ -42,11 +59,11 @@ export function Footer() {
               @vasuki_learning
             </a>
             <a
-              href="mailto:vasukilearning@gmail.com"
+              href="mailto:vasukilearning.contact@gmail.com"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-white/95 transition-colors hover:text-white"
             >
               <Mail className="h-3.5 w-3.5" />
-              vasukilearning@gmail.com
+              vasukilearning.contact@gmail.com
             </a>
           </div>
         </div>
@@ -59,5 +76,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   )
 }

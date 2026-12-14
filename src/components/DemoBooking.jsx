@@ -15,7 +15,7 @@ const BATCH_SLOTS = [
   'Flexible',
 ]
 
-const EMAIL = 'vasukilearning@gmail.com'
+const EMAIL = 'vasukilearning.contact@gmail.com'
 
 export function DemoBooking({ selectedCourse = '', onCourseChange }) {
   const [formData, setFormData] = useState({
@@ -100,8 +100,8 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
   }
 
   return (
-    <section id="book-demo" className="pt-16 pb-0 sm:pt-24">
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+    <section id="book-demo" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#2B2B45] p-6 text-white shadow-xl sm:p-10 lg:p-14">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Reassuring copy + direct contact */}
@@ -327,22 +327,6 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
                 )}
               </form>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Signature Poster Stacked Schedule Bars */}
-      <div className="w-full">
-        <div className="bg-[#A23B68] text-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 text-sm font-bold sm:px-6 lg:px-8">
-            <span>Daily Classes</span>
-            <span>Monday – Friday</span>
-          </div>
-        </div>
-        <div className="bg-[#363656] text-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 text-sm font-bold sm:px-6 lg:px-8">
-            <span>Weekend Classes For Working Professionals</span>
-            <span>Saturday – Sunday</span>
           </div>
         </div>
       </div>

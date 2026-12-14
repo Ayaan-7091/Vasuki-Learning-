@@ -5,6 +5,7 @@ import { Programs } from './components/Programs'
 import { LearningExperience } from './components/LearningExperience'
 import { MentorSection } from './components/MentorSection'
 import { StrategyTabs } from './components/StrategyTabs'
+import { BandCalculator } from './components/BandCalculator'
 import { DailyVocabSpotlight } from './components/DailyVocabSpotlight'
 import { DemoBooking } from './components/DemoBooking'
 import { Footer } from './components/Footer'
@@ -26,6 +27,7 @@ export default function App() {
         <StrategyTabs />
         <DailyVocabSpotlight />
         <DemoBooking selectedCourse={selectedCourse} onCourseChange={setSelectedCourse} />
+        {/* <BandCalculator onSelectCourse={setSelectedCourse} /> */}
       </main>
       <Footer />
     </div>

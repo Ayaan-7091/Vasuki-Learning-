@@ -45,6 +45,10 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
     }
   }
 
+  const isIeltsSelected =
+    formData.course === 'IELTS Preparation (Academic)' ||
+    formData.course === 'IELTS Preparation (General)'
+
   const validate = () => {
     const nextErrors = {}
     if (!formData.name.trim()) {
@@ -56,8 +60,8 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
     if (!formData.slot) {
       nextErrors.slot = 'Please choose a preferred batch slot.'
     }
-    if (!formData.goal.trim()) {
-      nextErrors.goal = 'Please share your target band or learning goal.'
+    if (isIeltsSelected && !formData.goal.trim()) {
+      nextErrors.goal = 'Please enter your target IELTS band.'
     }
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
@@ -68,7 +72,7 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
     if (!validate()) return
 
     const subject = `Free Demo Class Request: ${formData.course} (${formData.name.trim()})`
-    const body = [
+    const bodyLines = [
       'Hello VASUKI Team,',
       '',
       'I would like to book a Free 1-Hour Demo Class. Here are my details:',
@@ -76,10 +80,12 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
       `• Name: ${formData.name.trim()}`,
       `• Course Interest: ${formData.course}`,
       `• Preferred Batch Slot: ${formData.slot}`,
-      `• Target Band / Goal: ${formData.goal.trim()}`,
-      '',
-      'Looking forward to hearing from you!',
-    ].join('\n')
+    ]
+    if (isIeltsSelected && formData.goal.trim()) {
+      bodyLines.push(`• Target IELTS Band: ${formData.goal.trim()}`)
+    }
+    bodyLines.push('', 'Looking forward to hearing from you!')
+    const body = bodyLines.join('\n')
 
     const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSubmitted(true)
@@ -283,30 +289,36 @@ export function DemoBooking({ selectedCourse = '', onCourseChange }) {
                     )}
                   </div>
 
-                  {/* Target Band / Goal */}
-                  <div>
-                    <label
-                      htmlFor="demo-goal"
-                      className="block text-xs font-bold tracking-wide text-[#2B2B45] uppercase"
-                    >
-                      Target Band / Goal
-                    </label>
-                    <input
-                      id="demo-goal"
-                      type="text"
-                      placeholder="e.g., IELTS Band 7.5, confident workplace speaking, Fall SOP"
-                      value={formData.goal}
-                      onChange={(e) => updateField('goal', e.target.value)}
-                      className={`mt-1.5 w-full rounded-xl border px-4 py-2.5 text-sm text-[#2B2B45] placeholder:text-[#2B2B45]/40 focus:ring-2 focus:ring-[#A23B68]/20 focus:outline-none ${
-                        errors.goal
-                          ? 'border-[#A23B68] bg-[#F6EBF0]/40'
-                          : 'border-[#2B2B45]/15 focus:border-[#A23B68]'
-                      }`}
-                    />
-                    {errors.goal && (
-                      <p className="mt-1 text-xs font-medium text-[#A23B68]">{errors.goal}</p>
-                    )}
-                  </div>
+                  {/* Target IELTS Band (only shown for IELTS Academic & General) */}
+                  {isIeltsSelected && (
+                    <div>
+                      <label
+                        htmlFor="demo-goal"
+                        className="block text-xs font-bold tracking-wide text-[#2B2B45] uppercase"
+                      >
+                        Target IELTS Band
+                      </label>
+                      <input
+                        id="demo-goal"
+                        type="text"
+                        placeholder={
+                          formData.course === 'IELTS Preparation (General)'
+                            ? 'e.g., Band 7.5 / CLB 9'
+                            : 'e.g., Band 7.5 overall'
+                        }
+                        value={formData.goal}
+                        onChange={(e) => updateField('goal', e.target.value)}
+                        className={`mt-1.5 w-full rounded-xl border px-4 py-2.5 text-sm text-[#2B2B45] placeholder:text-[#2B2B45]/40 focus:ring-2 focus:ring-[#A23B68]/20 focus:outline-none ${
+                          errors.goal
+                            ? 'border-[#A23B68] bg-[#F6EBF0]/40'
+                            : 'border-[#2B2B45]/15 focus:border-[#A23B68]'
+                        }`}
+                      />
+                      {errors.goal && (
+                        <p className="mt-1 text-xs font-medium text-[#A23B68]">{errors.goal}</p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <button

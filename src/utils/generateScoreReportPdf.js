@@ -26,6 +26,7 @@ function loadImageAsDataUrl(src) {
 }
 
 export async function generateScoreReportPdf({
+  candidateName = '',
   examType,
   overallBand,
   rawAverage,
@@ -89,8 +90,24 @@ export async function generateScoreReportPdf({
   doc.setDrawColor(225, 225, 232)
   doc.line(margin, cursorY, pageW - margin, cursorY)
 
+  const trimmedName = candidateName.trim()
+  if (trimmedName) {
+    cursorY += 8
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(9.5)
+    doc.setTextColor(90, 90, 110)
+    doc.text('Candidate Name:', margin, cursorY)
+
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(11)
+    doc.setTextColor(43, 43, 69)
+    doc.text(trimmedName, margin + 30, cursorY)
+    cursorY += 6
+  } else {
+    cursorY += 10
+  }
+
   // Overall Band Summary Banner
-  cursorY += 10
   doc.setFillColor(43, 43, 69) // #2B2B45
   doc.roundedRect(margin, cursorY, pageW - margin * 2, 42, 5, 5, 'F')
 
@@ -124,14 +141,13 @@ export async function generateScoreReportPdf({
   const colW = pageW - margin * 2
   const rowH = 15
 
-  // Table header
+  // Table header (Skill & Band Score only)
   doc.setFillColor(246, 235, 240) // #F6EBF0
   doc.roundedRect(margin, cursorY, colW, 10, 2, 2, 'F')
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(9)
   doc.setTextColor(162, 59, 104)
   doc.text('SKILL', margin + 6, cursorY + 6.7)
-  doc.text('INPUT / RAW SCORE', margin + 75, cursorY + 6.7)
   doc.text('BAND SCORE', pageW - margin - 6, cursorY + 6.7, { align: 'right' })
 
   cursorY += 12
@@ -148,11 +164,6 @@ export async function generateScoreReportPdf({
     doc.setFontSize(10.5)
     doc.setTextColor(43, 43, 69)
     doc.text(skill.label, margin + 6, cursorY + 9.5)
-
-    doc.setFont('helvetica', 'normal')
-    doc.setFontSize(10)
-    doc.setTextColor(80, 80, 100)
-    doc.text(skill.detail, margin + 75, cursorY + 9.5)
 
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(11)

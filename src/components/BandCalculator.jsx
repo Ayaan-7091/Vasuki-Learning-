@@ -84,6 +84,7 @@ function getBandDescriptor(band) {
 
 export function BandCalculator({ onSelectCourse }) {
   const [examType, setExamType] = useState('academic')
+  const [candidateName, setCandidateName] = useState('')
   const [downloading, setDownloading] = useState(false)
 
   // Input mode for Listening and Reading: 'band' or 'raw' (out of 40)
@@ -158,37 +159,16 @@ export function BandCalculator({ onSelectCourse }) {
     setDownloading(true)
     try {
       await generateScoreReportPdf({
+        candidateName,
         examType,
         overallBand,
         rawAverage,
         descriptor,
         skills: [
-          {
-            label: 'Listening',
-            detail:
-              inputMode.listening === 'raw'
-                ? `${rawScores.listening} / 40 correct`
-                : 'Band selector',
-            band: effectiveListening,
-          },
-          {
-            label: 'Reading',
-            detail:
-              inputMode.reading === 'raw'
-                ? `${rawScores.reading} / 40 correct`
-                : 'Band selector',
-            band: effectiveReading,
-          },
-          {
-            label: 'Writing',
-            detail: 'Band selector',
-            band: bandScores.writing,
-          },
-          {
-            label: 'Speaking',
-            detail: 'Band selector',
-            band: bandScores.speaking,
-          },
+          { label: 'Listening', band: effectiveListening },
+          { label: 'Reading', band: effectiveReading },
+          { label: 'Writing', band: bandScores.writing },
+          { label: 'Speaking', band: bandScores.speaking },
         ],
       })
     } finally {
@@ -483,7 +463,24 @@ export function BandCalculator({ onSelectCourse }) {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3">
-                  {/* <button
+                  <div>
+                    <label
+                      htmlFor="pdf-candidate-name"
+                      className="block text-[11px] font-semibold tracking-wider text-white/75 uppercase"
+                    >
+                      Your Name (Optional, for PDF)
+                    </label>
+                    <input
+                      id="pdf-candidate-name"
+                      type="text"
+                      placeholder="Leave blank or enter name for report"
+                      value={candidateName}
+                      onChange={(e) => setCandidateName(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/8 px-3.5 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#E3C5D2] focus:ring-2 focus:ring-[#E3C5D2]/20 focus:outline-none"
+                    />
+                  </div>
+
+                  <button
                     type="button"
                     onClick={handleDownloadPdf}
                     disabled={downloading}
@@ -491,7 +488,7 @@ export function BandCalculator({ onSelectCourse }) {
                   >
                     <Download className="h-4 w-4 text-[#E3C5D2]" />
                     {downloading ? 'Generating PDF...' : 'Download Score Report (PDF)'}
-                  </button> */}
+                  </button>
 
                   <a
                     href="#book-demo"
